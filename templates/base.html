@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{% block description %}وب‌سایت شخصی و رزومه آنلاین جواد جعفریان - توسعه‌دهنده بک‌اند Python و Django{% endblock %}">
+  <meta name="theme-color" content="#f8f8fc">
+  <title>{% block title %}جواد جعفریان | توسعه‌دهنده بک‌اند{% endblock %}</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+  <script src="{% static 'js/main.js' %}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container navbar" aria-label="ناوبری اصلی">
+      <a class="brand" href="{% url 'index' %}">
+        <span class="brand-mark">ج</span>
+        <span>وب‌سایت من<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="{% url 'index' %}#about">درباره من</a>
+        <a href="{% url 'index' %}#resume">رزومه</a>
+        <a href="{% url 'index' %}#blog">پست‌ها</a>
+        <a href="{% url 'contact' %}"{% if request.resolver_match.url_name == 'contact' %} class="active"{% endif %}>تماس</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر تم" title="تغییر تم">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42">
+          </path>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+        </svg>
+      </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="منو" aria-controls="navLinks" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="{% url 'index' %}">
+        <span class="brand-mark">ج</span>
+        <span>وب‌سایت من<span class="brand-dot">.</span></span>
+      </a>
+      <p>ساخته‌شده با علاقه و کمی قهوه ☕</p>
+      <span>© <span id="currentYear"></span> تمامی حقوق محفوظ است.</span>
+    </div>
+  </footer>
+</body>
+</html>

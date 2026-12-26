@@ -1,0 +1,10 @@
+Django==6.1.4
+django-jalali-suite==4.2.0
+django-madval==0.0.3
+Markdown
+Pygments
+Pillow
+gunicorn
+whitenoise
+dj-database-url
+psycopg[binary]

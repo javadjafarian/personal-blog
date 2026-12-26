@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static madval_persian_translation jalali_suite markdown_ext %}
+
+{% block title %}{{ post.title }} | جواد جعفریان{% endblock %}
+{% block description %}{% if post.excerpt %}{{ post.excerpt }}{% else %}{{ post.content|markdown|striptags|truncatewords:25 }}{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pygments.css' %}">
+  <link rel="stylesheet" href="{% static 'css/post.css' %}">{% endblock %}
+
+{% block content %}
+<article class="post-detail">
+  <div class="post-wrap">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="{% url 'index' %}">خانه</a><span>/</span><a href="{% url 'index' %}#blog">وبلاگ</a>
+    </nav>
+
+    <header class="post-header">
+      <h1 class="post-title">{{ post.title }}</h1>
+      <div class="post-meta">
+        <time datetime="{{ post.created_at|date:'Y-m-d' }}">{{ post.created_at|jalali:"%d %B %Y"|pn }}</time>
+        <span aria-hidden="true">·</span>
+        <span>{{ post.content|wordcount|pn }} کلمه</span>
+      </div>
+    </header>
+
+    {% if post.image %}
+    <figure class="post-cover"><img src="{{ post.image.url }}" alt="{{ post.title }}"></figure>
+    {% endif %}
+
+    <div class="post-content">{{ post.content|markdown }}</div>
+
+    <div class="post-share">
+      <span>اشتراک‌گذاری:</span>
+      {% with page_url=request.build_absolute_uri|urlencode:"" %}
+      <a href="https://twitter.com/intent/tweet?text={{ post.title|urlencode:'' }}&url={{ page_url }}" target="_blank" rel="noopener noreferrer">Twitter</a>
+      <a href="https://t.me/share/url?url={{ page_url }}&text={{ post.title|urlencode:'' }}" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      {% endwith %}
+    </div>
+
+    <a href="{% url 'index' %}#blog" class="button button-outline">→ بازگشت به وبلاگ</a>
+  </div>
+</article>
+{% endblock %}

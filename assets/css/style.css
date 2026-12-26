@@ -1,0 +1,968 @@
+/* ============================================================
+   متغیرهای تم روشن
+   ============================================================ */
+:root {
+  color-scheme: light;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eeedff;
+  --bg: #ffffff;
+  --bg-soft: #f8f8fc;
+  --surface: #ffffff;
+  --text: #191927;
+  --text-soft: #626276;
+  --muted: #85859a;
+  --border: #e9e9f1;
+  --shadow: 0 12px 35px rgba(35, 35, 75, 0.07);
+  --shadow-hover: 0 20px 45px rgba(79, 70, 229, 0.13);
+  --radius: 16px;
+  --header-bg: rgba(255, 255, 255, 0.82);
+}
+
+/* ============================================================
+   متغیرهای تم تاریک
+   ============================================================ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --primary-soft: #25264a;
+  --bg: #11111b;
+  --bg-soft: #171725;
+  --surface: #1d1d2c;
+  --text: #f1f1fa;
+  --text-soft: #b0b0c4;
+  --muted: #8989a3;
+  --border: #303044;
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+  --shadow-hover: 0 20px 45px rgba(0, 0, 0, 0.3);
+  --header-bg: rgba(17, 17, 27, 0.84);
+}
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  font-family: "Vazirmatn", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+.container {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding: 104px 0;
+}
+
+.section-soft {
+  background: var(--bg-soft);
+}
+
+/* ============================================================
+   نوار ناوبری
+   ============================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.navbar {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--primary);
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+.brand-dot {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav-links a {
+  color: var(--text-soft);
+  font-size: .92rem;
+  transition: color .2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible {
+  color: var(--primary);
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.menu-toggle { display: none; width: 42px; height: 42px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 13px; cursor: pointer; }
+.nav-links a.active { color: var(--primary); font-weight: 700; }
+.pagination { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; margin-top: 32px; }
+
+.moon-icon { display: none; }
+:root[data-theme="dark"] .sun-icon { display: none; }
+:root[data-theme="dark"] .moon-icon { display: block; }
+
+/* ============================================================
+   بخش معرفی (Hero)
+   ============================================================ */
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow,
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--primary);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.status-dot,
+.chip-dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  background: #22c55e;
+  border-radius: 50%;
+}
+
+.hero h1 {
+  margin: 15px 0 5px;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 1.35;
+  letter-spacing: -2px;
+}
+
+.accent-text {
+  color: var(--primary);
+}
+
+.hero h2 {
+  margin: 5px 0 18px;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hero-description {
+  max-width: 590px;
+  color: var(--text-soft);
+  font-size: 1.02rem;
+  line-height: 2.15;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* ============================================================
+   دکمه‌ها
+   ============================================================ */
+.button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: .92rem;
+  font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+}
+
+.button-primary {
+  color: #fff;
+  background: var(--primary);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, .2);
+}
+
+.button-primary:hover {
+  background: var(--primary-hover);
+  box-shadow: var(--shadow-hover);
+}
+
+.button-outline {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+.button-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* ============================================================
+   شبکه‌های اجتماعی (کپسولی)
+   ============================================================ */
+.social-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 28px;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  width: fit-content;
+  direction: rtl;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-soft);
+  font-size: .82rem;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 999px;
+  transition: background .22s ease, color .22s ease;
+}
+
+.social-link svg {
+  flex-shrink: 0;
+  transition: transform .22s ease;
+}
+
+.social-link:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.social-link:hover svg {
+  transform: scale(1.12);
+}
+
+.social-link[href*="github"]:hover {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+
+.social-link[href*="t.me"]:hover {
+  color: #0088cc;
+  background: rgba(0, 136, 204, 0.1);
+}
+
+.social-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+  margin: 0 2px;
+}
+
+/* ============================================================
+   آواتار و المان‌های بصری
+   ============================================================ */
+.hero-visual {
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.avatar-ring {
+  width: 270px;
+  height: 270px;
+  aspect-ratio: 1;
+  padding: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, var(--primary), #38bdf8);
+  box-shadow: 0 25px 65px rgba(79, 70, 229, .2);
+  z-index: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 50%;
+  border: 7px solid var(--bg);
+  display: block;
+  background: var(--surface);
+}
+
+/* پشتیبانی از حالت قبلی (حروف) در صورت استفاده */
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 7px solid var(--bg);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, var(--primary-soft), var(--surface) 70%);
+  color: var(--primary);
+  font-size: 4.2rem;
+  font-weight: 800;
+}
+
+.floating-chip {
+  position: absolute;
+  z-index: 2;
+  bottom: 38px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  color: var(--text-soft);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  font-size: .78rem;
+}
+
+.visual-orbit {
+  position: absolute;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.orbit-one { width: 350px; height: 350px; }
+.orbit-two { width: 420px; height: 420px; border-style: dashed; opacity: .7; }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  color: var(--muted);
+  font-size: 1.5rem;
+  animation: bob 1.8s infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+/* ============================================================
+   عنوان مشترک بخش‌ها
+   ============================================================ */
+.section-heading {
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin: 8px 0 5px;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+/* ============================================================
+   کارت‌های رزومه
+   ============================================================ */
+.resume-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.info-card,
+.blog-card {
+  padding: 27px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.info-card:hover,
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.card-heading h3 {
+  margin: 0;
+  font-size: 1.13rem;
+}
+
+.card-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--primary-soft);
+  border-radius: 13px;
+  font-size: 1.15rem;
+}
+
+/* تایم‌لاین */
+.timeline {
+  border-right: 2px solid var(--border);
+  margin-right: 8px;
+  padding-right: 20px;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 23px;
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  right: -27px;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.timeline-date {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: .77rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.timeline-item h4 {
+  margin: 5px 0 2px;
+  font-size: .98rem;
+}
+
+.timeline-item p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: .84rem;
+}
+
+.timeline-note {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: .74rem;
+}
+
+/* ============================================================
+   کارت مهارت‌ها
+   ============================================================ */
+.skills-card {
+  margin-top: 20px;
+}
+
+.card-intro {
+  margin: -8px 0 17px;
+  color: var(--text-soft);
+  font-size: .86rem;
+}
+
+.skills-groups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 20px;
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #16a34a;
+  background: rgba(22, 163, 74, 0.1);
+  padding: 4px 12px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.skill-level::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.skill-level.level-mid {
+  color: #d97706;
+  background: rgba(217, 119, 6, 0.1);
+}
+
+.skill-level.level-basic {
+  color: var(--muted);
+  background: var(--bg-soft);
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skill-tags span {
+  padding: 6px 12px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 999px;
+  font-size: .77rem;
+  font-weight: 600;
+  direction: ltr;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.skill-tags span:hover {
+  transform: translateY(-2px);
+  background: var(--primary);
+  color: #fff;
+}
+
+.skill-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+  font-size: .78rem;
+  color: var(--text-soft);
+}
+
+.skill-extras span {
+  background: var(--bg-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+/* ============================================================
+   وبلاگ
+   ============================================================ */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+}
+
+.blog-card-media {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  margin: 0 auto 14px;
+  aspect-ratio: 16 / 10;
+  max-height: 150px;
+  max-width: 240px;
+  background: var(--bg-soft);
+}
+
+.blog-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  transition: transform .4s ease;
+}
+
+.blog-card:hover .blog-card-media img {
+  transform: scale(1.05);
+}
+
+.article-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .73rem;
+}
+
+.article-category {
+  padding: 4px 10px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.blog-card h3 {
+  margin: 22px 0 9px;
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+
+.blog-card p {
+  margin: 0 0 20px;
+  color: var(--text-soft);
+  font-size: .86rem;
+  line-height: 2;
+}
+
+.read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--primary);
+  font-size: .85rem;
+  font-weight: 700;
+  width: fit-content;
+}
+
+.read-more span {
+  transition: transform .2s ease;
+}
+
+.read-more:hover span {
+  transform: translateX(-4px);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0;
+}
+
+/* ============================================================
+   فوتر (نسخه بازطراحی‌شده)
+   ============================================================ */
+.site-footer {
+  padding: 32px 0 28px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.footer-brand {
+  font-size: .95rem;
+}
+
+.footer-brand .brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  font-size: .92rem;
+}
+
+.footer-inner p,
+.footer-inner > span {
+  margin: 0;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.9;
+}
+
+.footer-inner p {
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  width: 100%;
+  max-width: 260px;
+}
+
+/* ============================================================
+   واکنش‌گرایی
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero-grid {
+    gap: 25px;
+  }
+
+  .resume-grid,
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .resume-grid .info-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .skills-groups {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-visual {
+    transform: scale(.88);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 32px, 520px);
+  }
+
+  .section {
+    padding: 76px 0;
+  }
+
+  .navbar {
+    min-height: 68px;
+  }
+
+  .menu-toggle { display: block; }
+
+  .nav-links { display: none; }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    padding: 18px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 65px;
+    padding-bottom: 80px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .hero-description {
+    margin-inline: auto;
+    font-size: .94rem;
+  }
+
+  .hero-actions,
+  .social-links {
+    justify-content: center;
+    margin-inline: auto;
+  }
+
+  .hero-visual {
+    min-height: 300px;
+    transform: none;
+  }
+
+  .avatar-ring {
+    width: 210px;
+    height: 210px;
+  }
+
+  .avatar-placeholder {
+    font-size: 3.2rem;
+  }
+
+  .orbit-one {
+    width: 280px;
+    height: 280px;
+  }
+
+  .orbit-two {
+    width: 330px;
+    height: 330px;
+  }
+
+  .floating-chip {
+    right: 0;
+    bottom: 15px;
+  }
+
+  .scroll-hint {
+    display: none;
+  }
+
+  .resume-grid,
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-grid .info-card:last-child {
+    grid-column: auto;
+  }
+
+  .info-card,
+  .blog-card {
+    padding: 23px;
+  }
+
+  .skills-card {
+    margin-top: 16px;
+  }
+
+  .skills-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
