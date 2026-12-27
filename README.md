@@ -13,7 +13,6 @@ A Persian (RTL) personal website built with Django: online résumé, Markdown bl
 - Draft / published posts and pagination
 - Contact form with server-side validation and a honeypot against spam
 - Content management through the Django admin
-- Automated tests for the blog and contact apps
 
 ## Tech stack
 
